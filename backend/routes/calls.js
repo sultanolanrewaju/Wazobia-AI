@@ -4,8 +4,9 @@ import Farmer from '../models/Farmer.js';
 import CallLog from '../models/CallLog.js';
 import { fetchWeatherData } from '../services/weatherService.js';
 import { generateAdvice } from '../services/aiAdvisor.js';
+import { generateSpeechWithFallbacks } from '../services/speechService.js';
 
-// Outbound call - AI calls farmer
+// Outbound call - AI calls farmer (autonomous flow)
 router.post('/outbound', async (req, res) => {
   try {
     const { farmerId, type } = req.body;
@@ -19,8 +20,19 @@ router.post('/outbound', async (req, res) => {
     // Fetch weather data for farmer's location
     const weatherData = await fetchWeatherData(farmer.coordinates.lat, farmer.coordinates.lon);
     
-    // Generate advice based on weather and crops
-    const advice = generateAdvice(weatherData, farmer.crops, type, farmer.language);
+    // Generate crop-specific spoken script using LLM
+    const advice = await generateAdvice(
+      weatherData, 
+      farmer.crops, 
+      type, 
+      farmer.language,
+      null, // no question text for outbound calls
+      farmer.name,
+      farmer.lga
+    );
+    
+    // Generate speech with fallbacks (YarnGPT -> Browser API -> Transcript)
+    const speechResult = await generateSpeechWithFallbacks(advice, farmer.language);
     
     // Create call log
     const callLog = new CallLog({
@@ -29,7 +41,7 @@ router.post('/outbound', async (req, res) => {
       type: type,
       adviceEn: advice.english,
       transcriptLocal: advice.local,
-      audioUrl: advice.audioUrl
+      audioUrl: speechResult.englishAudio // Store the audio URL if available
     });
     
     await callLog.save();
@@ -43,7 +55,8 @@ router.post('/outbound', async (req, res) => {
       message: 'Outbound call initiated',
       callLog,
       weatherData,
-      advice
+      advice,
+      speech: speechResult
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -65,7 +78,16 @@ router.post('/inbound', async (req, res) => {
     const weatherData = await fetchWeatherData(farmer.coordinates.lat, farmer.coordinates.lon);
     
     // Generate advice based on question, weather and crops
-    const advice = generateAdvice(weatherData, farmer.crops, 'on_demand', farmer.language, questionText);
+    const advice = await generateAdvice(
+      weatherData, 
+      farmer.crops, 
+      'on_demand', 
+      farmer.language, 
+      questionText
+    );
+    
+    // Generate speech with fallbacks (YarnGPT -> Browser API -> Transcript)
+    const speechResult = await generateSpeechWithFallbacks(advice, farmer.language);
     
     // Create call log
     const callLog = new CallLog({
@@ -75,7 +97,7 @@ router.post('/inbound', async (req, res) => {
       questionText,
       adviceEn: advice.english,
       transcriptLocal: advice.local,
-      audioUrl: advice.audioUrl
+      audioUrl: speechResult.englishAudio // Store the audio URL if available
     });
     
     await callLog.save();
@@ -84,7 +106,8 @@ router.post('/inbound', async (req, res) => {
       message: 'Inbound call processed',
       callLog,
       weatherData,
-      advice
+      advice,
+      speech: speechResult
     });
   } catch (err) {
     res.status(500).json({ error: err.message });

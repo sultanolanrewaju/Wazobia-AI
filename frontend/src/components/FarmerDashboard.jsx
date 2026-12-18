@@ -5,48 +5,29 @@ const FarmerDashboard = ({ setSelectedFarmer, setActiveView }) => {
   const [farmers, setFarmers] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Mock farmer data
+  // Fetch real farmer data from backend
   useEffect(() => {
-    // Simulate fetching data
-    setTimeout(() => {
-      const mockFarmers = [
-        {
-          id: 1,
-          name: "Baba Musa",
-          phone: "+2348012345678",
-          language: "Yoruba",
-          lga: "Ilorin East",
-          crops: ["Maize", "Cassava"],
-          lastWeatherSummary: "Updated: 2026-12-15",
-          lastAlertStatus: "weekly_briefing",
-          createdAt: "2026-12-10T08:30:00Z"
-        },
-        {
-          id: 2,
-          name: "Haji Umar",
-          phone: "+2348023456789",
-          language: "Hausa",
-          lga: "Offa",
-          crops: ["Rice", "Tomatoes"],
-          lastWeatherSummary: "Updated: 2026-12-16",
-          lastAlertStatus: "emergency_alert",
-          createdAt: "2026-12-12T14:45:00Z"
-        },
-        {
-          id: 3,
-          name: "Chief Adaora",
-          phone: "+2348034567890",
-          language: "Nupe",
-          lga: "Lafiagi",
-          crops: ["Yam", "Beans"],
-          lastWeatherSummary: "Pending check",
-          lastAlertStatus: "Registered",
-          createdAt: "2026-12-15T09:15:00Z"
+    const fetchFarmers = async () => {
+      try {
+        const response = await fetch('/api/farmers');
+        if (response.ok) {
+          const farmersData = await response.json();
+          setFarmers(farmersData);
+        } else {
+          console.error('Failed to fetch farmers data');
         }
-      ];
-      setFarmers(mockFarmers);
-      setLoading(false);
-    }, 1000);
+      } catch (error) {
+        console.error('Error fetching farmers:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchFarmers();
+    
+    // Poll for updates every 30 seconds
+    const interval = setInterval(fetchFarmers, 30000);
+    return () => clearInterval(interval);
   }, []);
 
   const handleCallFarmer = (farmer) => {
