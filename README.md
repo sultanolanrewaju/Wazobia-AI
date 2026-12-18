@@ -1,0 +1,146 @@
+# Wazobia AI 🌾📞
+
+**Offline-first, voice-powered agricultural advisory for Kwara State farmers.**
+
+Wazobia AI bridges the literacy and connectivity gap by delivering localized, weather-aware farming advice in **Yoruba, Hausa, and Nupe** through simulated **USSD registration** and **automated AI voice calls**—no smartphone or internet required for the end user.
+
+*Built for Kwara AI Summit 2.0 Hackathon (Ilorin Innovation Hub, December 2026).*
+
+---
+
+## 🎯 The Problem
+Many smallholder farmers in Kwara State face three major barriers to modern agricultural tools:
+1. **Connectivity:** Limited or unreliable mobile internet in rural areas.
+2. **Literacy & Typing:** Navigating smartphone apps or typing out multiple crop names on a basic keypad is slow and inaccessible.
+3. **Language:** Most digital farming advisories are only available in English.
+
+## 💡 The Solution
+Wazobia AI is designed around a **feature-phone-first, two-way voice experience**:
+* Farmers register once via a quick USSD code (`*333*45#`)—providing only their **Name**, **Language**, and **LGA**.
+* Instead of forcing them to type, the AI **immediately calls back** in their native language to confirm their details and ask what crops they grow.
+* Powered by real-time weather data, the system sends **weekly briefings**, **emergency weather alerts**, and answers **on-demand questions**.
+
+---
+
+## ✨ Core Features (3-Part MVP)
+
+1. **User → AI (USSD Registration & On-Demand Help)**
+   * Browser-based feature-phone simulator allowing farmers to dial `*333*45#`, pick a preferred language (`Yoruba`, `Hausa`, `Nupe`), and select their Kwara LGA (`Ilorin East`, `Offa`, `Lafiagi`).
+   * On-demand voice/query input for crop-specific questions.
+
+2. **AI → User (Confirmation Call, Weekly Briefings & Emergency Alerts)**
+   * **Instant Onboarding Call:** Confirms farmer details and captures multi-crop (intercropping) profiles naturally via voice.
+   * **Proactive Alerts:** One-click simulation for **Storm / Harmattan Heatwave Alerts** and weekly check-ins, complete with **YarnGPT** audio playback and dual-language transcripts (local language + English for judges).
+
+3. **Live Farmer Records Dashboard**
+   * Real-time admin table tracking registered farmers, languages, locations, crops, last weather checks, and alert statuses.
+   * Designed to give NGOs and the Kwara Ministry of Agriculture structured visibility into local food production and targeted alert delivery.
+
+---
+
+## 🛠️ Tech Stack
+* **Frontend Simulator:** Single-page web app (Feature-Phone UI + Live AI Brain Panel + Admin Dashboard).
+* **Backend:** Node.js with Express, MongoDB with Mongoose
+* **Weather Data:** [Open-Meteo API](https://open-meteo.com/) (real-time temperature, humidity, wind, and rainfall forecasts using LGA coordinates—no API key required).
+* **Speech Synthesis:** Browser Web Speech API fallback for offline demos.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v16 or higher)
+- MongoDB (local or cloud instance)
+
+### Setup Instructions
+
+1. **Clone the repository:**
+   ```bash
+   git clone <repository-url>
+   cd wazobia-ai
+   ```
+
+2. **Setup Backend:**
+   ```bash
+   cd backend
+   npm install
+   cp .env.example .env
+   # Edit .env to add your MongoDB connection string
+   ```
+
+3. **Setup Frontend:**
+   ```bash
+   cd ../frontend
+   npm install
+   ```
+
+### Running the Application
+
+1. **Start the Backend Server:**
+   ```bash
+   cd backend
+   npm run dev
+   ```
+   The backend will start on http://localhost:5000
+
+2. **Start the Frontend Development Server:**
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+   The frontend will start on http://localhost:5173
+
+### Environment Variables
+
+Create a `.env` file in the `backend` directory with the following variables:
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string_here
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+wazobia-ai/
+├── backend/
+│   ├── server.js               # Express entry point, CORS, MongoDB connection
+│   ├── models/
+│   │   ├── Farmer.js           # Mongoose schema for farmer records
+│   │   └── CallLog.js          # Mongoose schema for inbound/outbound AI calls
+│   ├── routes/
+│   │   ├── farmers.js          # CRUD endpoints for farmers
+│   │   └── calls.js            # Endpoints for AI->Farmer & Farmer->AI calls + weather
+│   ├── services/
+│   │   ├── weatherService.js   # Open-Meteo API integration
+│   │   └── aiAdvisor.js        # Rule/LLM-based farming advice generator
+│   ├── seed.js                 # Optional script to seed 2 demo Kwara farmers
+│   ├── .env.example            # PORT, MONGO_URI, YARNGPT_API_KEY (optional)
+│   └── package.json
+└── frontend/
+    ├── src/
+    │   ├── components/
+    │   │   ├── PhoneSimulator.jsx   # Nokia-style phone with *333*45# dialer, USSD & call UI
+    │   │   ├── AIBrainPanel.jsx     # Live weather card, waveform, dual-language transcript
+    │   │   └── FarmerDashboard.jsx  # Live KPI cards & table of MongoDB farmer records
+    │   ├── services/
+    │   │   └── api.js               # Axios/fetch wrapper to Express backend
+    │   ├── App.jsx                  # Main single-page split layout
+    │   └── main.jsx
+    ├── public/
+    │   └── audio/                   # Optional pre-generated YarnGPT .mp3 backup clips
+    └── package.json
+```
+
+---
+
+## 👥 Team
+* **Frontend/UI:** [Your Name]
+* **Backend/API:** [Your Name]
+* **ML/NLP:** [Your Name]
+
+---
+
+## 📄 License
+This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.

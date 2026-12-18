@@ -1,0 +1,24 @@
+.dashboard-page {
+  padding: 20px;
+}
+
+.split-layout {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.brain-panel-column {
+  flex: 1;
+  min-width: 300px;
+}
+
+.dashboard-section {
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .split-layout {
+    flex-direction: column;
+  }
+}

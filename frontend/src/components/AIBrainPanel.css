@@ -1,0 +1,151 @@
+.ai-brain-panel {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 20px;
+  height: 100%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.panel-header h2 {
+  color: #065f46;
+  margin-top: 0;
+  border-bottom: 2px solid #065f46;
+  padding-bottom: 10px;
+}
+
+.panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: calc(100% - 60px);
+}
+
+.weather-card {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.weather-card h3 {
+  margin-top: 0;
+  color: #065f46;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.weather-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px dashed #ddd;
+}
+
+.weather-item:last-child {
+  border-bottom: none;
+}
+
+.weather-item span:first-child {
+  font-weight: 500;
+}
+
+.weather-item .value {
+  font-weight: bold;
+  color: #065f46;
+}
+
+.audio-player {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.audio-player h3 {
+  margin-top: 0;
+  color: #065f46;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.play-button, .pause-button {
+  background: #065f46;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-bar {
+  flex-grow: 1;
+  height: 8px;
+  background: #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #065f46;
+  width: 35%;
+}
+
+.audio-status {
+  font-style: italic;
+  color: #666;
+}
+
+.transcripts {
+  display: flex;
+  gap: 20px;
+  flex-grow: 1;
+}
+
+.transcript-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.transcript-column h3 {
+  margin: 0 0 10px 0;
+  color: #065f46;
+}
+
+.transcript-content {
+  flex-grow: 1;
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+.transcript-content.local {
+  border-left: 4px solid #065f46;
+}
+
+.transcript-content.english {
+  border-left: 4px solid #d97706;
+}
+
+@media (max-width: 768px) {
+  .transcripts {
+    flex-direction: column;
+  }
+}

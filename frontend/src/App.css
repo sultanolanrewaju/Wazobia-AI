@@ -1,0 +1,100 @@
+/* Root styles for the Wazobia AI app */
+.app {
+  min-height: 100vh;
+  background: #f8fafc;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Main Content */
+.main-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.split-layout {
+  display: flex;
+  gap: 20px;
+  height: 500px;
+}
+
+.brain-panel-column {
+  flex: 1;
+}
+
+.dashboard-section {
+  flex: 1;
+}
+
+.demo-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn-primary, .btn-secondary, .btn-warning {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-secondary {
+  background: #64748b;
+  color: white;
+}
+
+.btn-warning {
+  background: #f59e0b;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+.btn-secondary:hover {
+  background: #475569;
+}
+
+.btn-warning:hover {
+  background: #d97706;
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 10px;
+  }
+  
+  .split-layout {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .brain-panel-column {
+    flex: 1;
+  }
+  
+  .demo-buttons {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

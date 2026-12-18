@@ -1,0 +1,639 @@
+/* itel it2160-style Feature Phone Simulator */
+
+.phone-simulator-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  font-family: 'Courier New', monospace;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-header h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: #666;
+  margin: 0;
+}
+
+.phone-frame {
+  width: 320px;
+  background: #2c3e50;
+  border-radius: 25px;
+  padding: 25px 15px 15px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+/* Physical phone features */
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 8px;
+  background: #34495e;
+  border-radius: 4px;
+}
+
+.phone-frame::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: #34495e;
+  border-radius: 50%;
+  border: 2px solid #2c3e50;
+}
+
+.phone-screen-container {
+  height: 320px;
+  background: #9ea792;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.phone-screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #9ea792;
+  color: #1a2e1a;
+  font-size: 14px;
+  border: 1px solid #7d8a6b;
+}
+
+.screen-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #7d8a6b;
+  border-bottom: 1px solid #1a2e1a;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 10px;
+}
+
+.operator {
+  font-weight: bold;
+  margin-bottom: 15px;
+  font-size: 16px;
+  color: #065f46;
+}
+
+.time-display {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #1a2e1a;
+}
+
+.menu-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.menu-item {
+  padding: 12px;
+  background: #7d8a6b;
+  border: 1px solid #1a2e1a;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.menu-item:hover {
+  background: #6a775a;
+}
+
+/* USSD Input Screen */
+.ussd-input-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 15px;
+}
+
+.lcd-display {
+  background: #7d8a6b;
+  border: 1px solid #1a2e1a;
+  padding: 15px;
+  margin-bottom: 20px;
+  width: 90%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  word-break: break-all;
+}
+
+.instructions {
+  text-align: center;
+  font-size: 12px;
+  color: #1a2e1a;
+}
+
+/* Registration Screens */
+.registration-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 15px;
+  text-align: center;
+}
+
+.step-indicator {
+  font-size: 12px;
+  color: #065f46;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.prompt {
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.name-input, .language-select, .lga-select {
+  width: 80%;
+  padding: 10px;
+  margin: 10px 0;
+  background: #7d8a6b;
+  border: 1px solid #1a2e1a;
+  color: #1a2e1a;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+}
+
+/* Success Screen */
+.success-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 15px;
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.success-message {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.success-details {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Incoming Call Screen */
+.call-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.caller-id {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.ringing-animation {
+  font-size: 28px;
+  margin-bottom: 30px;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.call-buttons {
+  display: flex;
+  gap: 30px;
+}
+
+.answer-button, .decline-button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+}
+
+.answer-button {
+  background: #065f46;
+  color: white;
+}
+
+.decline-button {
+  background: #dc2626;
+  color: white;
+}
+
+/* Crop Input Screen */
+.crop-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 15px;
+  text-align: center;
+}
+
+.crop-prompt {
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.crop-input {
+  width: 90%;
+  height: 80px;
+  padding: 10px;
+  margin-bottom: 20px;
+  background: #7d8a6b;
+  border: 1px solid #1a2e1a;
+  color: #1a2e1a;
+  resize: none;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+}
+
+/* Weather Advice Screen */
+.advice-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 15px;
+  text-align: center;
+}
+
+.advice-message {
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+/* Keypad Styling */
+.phone-keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.keypad-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.keypad-button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #34495e;
+  background: #ecf0f1;
+  color: #2c3e50;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  font-family: 'Courier New', monospace;
+}
+
+.keypad-button:active {
+  background: #bdc3c7;
+  transform: translateY(2px);
+}
+
+.function-keys {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 0 20px;
+}
+
+.function-button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #34495e;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+}
+
+.function-button:active {
+  background: #2c3e50;
+}
+
+.call-buttons-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 10px;
+}
+
+.call-button {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.end-button {
+  background: #dc2626;
+  color: white;
+}
+
+.call-start-button {
+  background: #065f46;
+  color: white;
+}
+
+.call-button:active {
+  transform: translateY(2px);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .phone-frame {
+    width: 280px;
+  }
+  
+  .phone-screen-container {
+    height: 280px;
+  }
+  
+  .keypad-button {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+}
+
+/* Registration Screens */
+.registration-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 15px;
+  text-align: center;
+}
+
+.step-indicator {
+  font-size: 12px;
+  color: #065f46;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.prompt {
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.name-input, .language-select, .lga-select {
+  width: 80%;
+  padding: 10px;
+  margin: 10px 0;
+  background: #7d8a6b;
+  border: 1px solid #1a2e1a;
+  color: #1a2e1a;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+}
+
+/* Success Screen */
+.success-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 15px;
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.success-message {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.success-details {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Active Call Screen */
+.active-call-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 15px;
+}
+
+.call-info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.caller-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.call-timer {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #065f46;
+}
+
+.transcript-section {
+  flex: 1;
+  background: #7d8a6b;
+  border: 1px solid #1a2e1a;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 20px;
+  overflow-y: auto;
+}
+
+.transcript-header {
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.transcript-header.local {
+  margin-top: 15px;
+}
+
+.transcript-text {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.transcript-text.local {
+  color: #065f46;
+  font-style: italic;
+}
+
+/* Active Call Screen */
+.active-call-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 15px;
+}
+
+.call-info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.caller-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.call-timer {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #065f46;
+}
+
+.audio-status {
+  font-size: 12px;
+  color: #666;
+}
+
+.transcript-section {
+  flex: 1;
+  background: #7d8a6b;
+  border: 1px solid #1a2e1a;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 20px;
+  overflow-y: auto;
+}
+
+.transcript-header {
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.transcript-header.local {
+  margin-top: 15px;
+}
+
+.transcript-text {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.transcript-text.local {
+  color: #065f46;
+  font-style: italic;
+}
+
+.call-controls {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+}
+
+.mute-button, .speaker-button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #34495e;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+}
+
+.mute-button:active, .speaker-button:active {
+  background: #2c3e50;
+}
