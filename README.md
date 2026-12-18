@@ -145,7 +145,7 @@ wazobia-ai/
 * **ML/NLP:** [Your Name]
 
 ## AI tool and Agent  Used in developemen
-* **Qwen-coder
+* **Qwen-coder:** Used for development.
 * **Google Gemini:** Used for making research and checking progress.
 ---
 
