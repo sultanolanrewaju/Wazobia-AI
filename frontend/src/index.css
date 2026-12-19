@@ -1,4 +1,16 @@
 /* Global styles for Wazobia AI */
+:root {
+  --wz-primary: #7A35FF;
+  --wz-plum: #3F0F2F;
+  --wz-plum-deep: #24081B;
+  --wz-surface: #FAF7FF;
+  --wz-card: #FFFFFF;
+  --wz-text: #1A0B15;
+  --wz-muted: #5C4B57;
+  --wz-border: rgba(122, 53, 255, 0.2);
+}
+
+
 body {
   margin: 0;
   padding: 0;

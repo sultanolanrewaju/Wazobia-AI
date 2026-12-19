@@ -14,7 +14,7 @@ const Header = () => {
 
   return (
     <header className="top-bar">
-      <h1>Wazobia AI — Offline Farming Assistant</h1>
+      <h1>Wazobia AI — Offline Farming Adviser</h1>
       <nav className="navigation">
         <Link 
           to="/dashboard" 

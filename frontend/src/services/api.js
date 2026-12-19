@@ -1,6 +1,6 @@
 // API service for communicating with the backend
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || ' https://wazobia-ai-07fe.onrender.com/api';
 
 // Farmers API
 export const getFarmers = async () => {

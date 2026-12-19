@@ -8,6 +8,7 @@ import CallLogs from './components/CallLogs';
 import PhoneSimulatorPage from './components/PhoneSimulatorPage';
 import Header from './components/Header';
 import './App.css';
+import LandingPage from './components/LandingPage';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(
@@ -61,7 +62,7 @@ function App() {
           
           <Route 
             path="/" 
-            element={<Navigate to="/dashboard" replace />} 
+            element={<LandingPage/>} 
           />
           
           <Route 

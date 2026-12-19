@@ -37,10 +37,13 @@ const Sidebar = ({ userRole, onLogout }) => {
 
   return (
     <div className="sidebar">
+<div className="sidebar-flex">
+  <div> <img src="/remove.png" alt="" /></div>
       <div className="sidebar-header">
         <h2>Wazobia AI</h2>
         <p>{userRole === 'government' ? 'Government Portal' : 'Founder Portal'}</p>
       </div>
+</div>
       
       <nav className="sidebar-nav">
         <ul>
