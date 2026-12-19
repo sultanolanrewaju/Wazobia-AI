@@ -1,0 +1,153 @@
+.call-logs-container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.logs-header {
+  padding: 25px;
+  border-bottom: 1px solid #eee;
+}
+
+.logs-header h2 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 24px;
+}
+
+.logs-header p {
+  color: #666;
+  margin: 0 0 20px 0;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-button {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.filter-button:hover {
+  background: #f8f9fa;
+  border-color: #3498db;
+}
+
+.filter-button.active {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+}
+
+.logs-table-wrapper {
+  overflow-x: auto;
+}
+
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.logs-table th {
+  background: #f8f9fa;
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #eee;
+}
+
+.logs-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+.logs-table tr:hover {
+  background: #f8f9fa;
+}
+
+.logs-table tr:last-child td {
+  border-bottom: none;
+}
+
+.call-type {
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.call-type.onboarding {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.call-type.weather-alert {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+.call-type.inbound-questions {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.no-data {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 40px;
+}
+
+.logs-footer {
+  padding: 20px;
+  border-top: 1px solid #eee;
+  text-align: right;
+  color: #666;
+  font-size: 14px;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+}
+
+.error {
+  color: #e74c3c;
+}
+
+@media (max-width: 768px) {
+  .logs-table {
+    font-size: 14px;
+  }
+  
+  .logs-table th,
+  .logs-table td {
+    padding: 10px 8px;
+  }
+  
+  .logs-header {
+    padding: 15px;
+  }
+  
+  .filters {
+    margin-top: 15px;
+  }
+  
+  .filter-button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}

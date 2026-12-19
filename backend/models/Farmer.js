@@ -8,7 +8,7 @@ const farmerSchema = new mongoose.Schema({
   },
   language: { 
     type: String, 
-    enum: ['Yoruba', 'Hausa', 'Nupe'], 
+    enum: ['Yoruba', 'Hausa', 'English'], 
     default: 'Yoruba' 
   },
   lga: { type: String, required: true }, // "Ilorin East", "Offa", "Lafiagi"
@@ -21,5 +21,11 @@ const farmerSchema = new mongoose.Schema({
   lastAlertStatus: { type: String, default: 'Registered' },
   createdAt: { type: Date, default: Date.now }
 });
+
+// Method to update crops
+farmerSchema.methods.updateCrops = function(cropsArray) {
+  this.crops = cropsArray;
+  return this.save();
+};
 
 export default mongoose.model('Farmer', farmerSchema);

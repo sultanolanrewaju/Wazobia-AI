@@ -1,11 +1,11 @@
-#!/bash/bin
+#!/bin/bash
 
-read -p "Enter Commit message: " message 
+read -r -p "Enter Commit message: " message
 
 git add .
 
 sleep 1
 
-git commit -m $message
+git commit -m "$message"
 
 git push -u origin main

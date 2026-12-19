@@ -1,6 +1,6 @@
 // API service for communicating with the backend
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 // Farmers API
 export const getFarmers = async () => {
@@ -37,15 +37,67 @@ export const createFarmer = async (farmerData) => {
   }
 };
 
-// Calls API
-export const initiateOutboundCall = async (farmerId, callType) => {
+export const updateFarmer = async (farmerId, updateData) => {
   try {
+    const response = await fetch(`${API_BASE_URL}/farmers/${farmerId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(updateData),
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    console.error('Error updating farmer:', error);
+    throw error;
+  }
+};
+
+// Calls API
+export const getCallLogs = async (params = {}) => {
+  try {
+    const query = new URLSearchParams(params).toString();
+    const url = query ? `${API_BASE_URL}/calls?${query}` : `${API_BASE_URL}/calls`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Error fetching call logs:', error);
+    throw error;
+  }
+};
+
+export const getVoices = async () => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/calls/voices`);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Error fetching voices:', error);
+    throw error;
+  }
+};
+
+export const initiateOutboundCall = async (farmerId, callType, voice = undefined) => {
+  try {
+    const body = { farmerId, type: callType };
+    if (voice) body.voice = voice;
+
     const response = await fetch(`${API_BASE_URL}/calls/outbound`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ farmerId, type: callType }),
+      body: JSON.stringify(body),
     });
     
     if (!response.ok) {
@@ -59,14 +111,17 @@ export const initiateOutboundCall = async (farmerId, callType) => {
   }
 };
 
-export const processInboundCall = async (farmerId, questionText) => {
+export const processInboundCall = async (farmerId, questionText, voice = undefined) => {
   try {
+    const body = { farmerId, questionText };
+    if (voice) body.voice = voice;
+
     const response = await fetch(`${API_BASE_URL}/calls/inbound`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ farmerId, questionText }),
+      body: JSON.stringify(body),
     });
     
     if (!response.ok) {
@@ -97,6 +152,9 @@ export const getWeatherForLGA = async (lga) => {
 export default {
   getFarmers,
   createFarmer,
+  updateFarmer,
+  getCallLogs,
+  getVoices,
   initiateOutboundCall,
   processInboundCall,
   getWeatherForLGA,

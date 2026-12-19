@@ -2,7 +2,7 @@
 
 **Offline, voice-powered agricultural advisory for Kwara State farmers.**
 
-Wazobia AI bridges the literacy and connectivity gap by delivering localized, weather-aware farming advice in **Yoruba, Hausa, and Nupe** through simulated **USSD registration** and **automated AI voice calls**—no smartphone or internet required for the end user.
+Wazobia AI bridges the literacy and connectivity gap by delivering localized, weather-aware farming advice in **Yoruba, Hausa, and English** through simulated **USSD registration** and **automated AI voice calls**—no smartphone or internet required for the end user.
 
 *Built for Kwara AI Summit 2.0 Hackathon (Ilorin Innovation Hub, December 2026).*
 
@@ -26,7 +26,7 @@ Wazobia AI is designed around these prolems **It provides solutions the exact pr
 ## ✨ Core Features (3-Part MVP)
 
 1. **User → AI (USSD Registration & On-Demand Help)**
-   * Browser-based feature-phone simulator allowing farmers to dial `*333*45#`, pick a preferred language (`Yoruba`, `Hausa`, `Nupe`), and select their Kwara LGA (`Ilorin East`, `Offa`, `Lafiagi`).
+   * Browser-based feature-phone simulator allowing farmers to dial `*333*45#`, pick a preferred language (`Yoruba`, `Hausa`, `English`), and select their Kwara LGA (`Ilorin East`, `Offa`, `Lafiagi`).
    * On-demand voice/query input for crop-specific questions.
    <span color="red">Note:</span> In production real phone would be used which would be also conncted to a telecommunication Network.
 
@@ -68,8 +68,8 @@ Wazobia AI is designed around these prolems **It provides solutions the exact pr
    ```bash
    cd backend
    npm install
-   cp  .env
-   # Edit .env to add your MongoDB connection string
+   cp .env.example .env
+   # Edit .env to add your MongoDB connection string and optional API keys
    ```
 
 3. **Setup Frontend:**
@@ -100,6 +100,8 @@ Create a `.env` file in the `backend` directory with the following variables:
 ```env
 PORT=5000
 MONGODB_URI=your_mongodb_connection_string_here
+OPENROUTER_API_KEY=your_openrouter_api_key_here
+YARN_GPT_APIKEY=your_yarngpt_api_key_here
 ```
 
 ---
@@ -144,10 +146,10 @@ wazobia-ai/
 * **Backend/API:**Sultan Olanrewaju
 * **ML/NLP:** [Your Name]
 
-## AI tool and Agent  Used in developemen
+## AI Tools Used in Development
 * **Qwen-coder:** Used for development.
 * **Google Gemini:** Used for making research and checking progress.
 ---
 
 ## 📄 License
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+This project is licensed under the MIT License.

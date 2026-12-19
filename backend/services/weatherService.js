@@ -6,11 +6,16 @@ const fetchWeatherData = async (latitude, longitude) => {
     
     https.get(url, (res) => {
       let data = '';
-      
+
+      if (res.statusCode && (res.statusCode < 200 || res.statusCode >= 300)) {
+        res.resume();
+        return reject(new Error(`Open-Meteo API error: HTTP ${res.statusCode}`));
+      }
+
       res.on('data', (chunk) => {
         data += chunk;
       });
-      
+
       res.on('end', () => {
         try {
           const weatherData = JSON.parse(data);

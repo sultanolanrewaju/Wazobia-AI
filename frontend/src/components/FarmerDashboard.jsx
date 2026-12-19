@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { getFarmers } from '../services/api';
 import './FarmerDashboard.css';
 
 const FarmerDashboard = ({ setSelectedFarmer, setActiveView }) => {
@@ -9,13 +10,8 @@ const FarmerDashboard = ({ setSelectedFarmer, setActiveView }) => {
   useEffect(() => {
     const fetchFarmers = async () => {
       try {
-        const response = await fetch('/api/farmers');
-        if (response.ok) {
-          const farmersData = await response.json();
-          setFarmers(farmersData);
-        } else {
-          console.error('Failed to fetch farmers data');
-        }
+        const farmersData = await getFarmers();
+        setFarmers(farmersData);
       } catch (error) {
         console.error('Error fetching farmers:', error);
       } finally {

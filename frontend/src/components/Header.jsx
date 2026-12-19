@@ -5,13 +5,20 @@ import './Header.css';
 const Header = () => {
   const location = useLocation();
 
+  // Only show header for authenticated routes
+  const showHeader = location.pathname !== '/login' && location.pathname !== '/';
+
+  if (!showHeader) {
+    return null;
+  }
+
   return (
     <header className="top-bar">
       <h1>Wazobia AI — Offline Farming Assistant</h1>
       <nav className="navigation">
         <Link 
-          to="/" 
-          className={location.pathname === '/' ? 'nav-link active' : 'nav-link'}
+          to="/dashboard" 
+          className={location.pathname === '/dashboard' ? 'nav-link active' : 'nav-link'}
         >
           Dashboard
         </Link>
