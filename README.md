@@ -6,7 +6,9 @@ Wazobia AI bridges the literacy and connectivity gap by delivering localized, we
 
 *Built for Kwara AI Summit 2.0 Hackathon (Ilorin Innovation Hub, December 2026).*
 
-**Live Demo:** https://wazobiaai.netlify.app/
+**Live Demo:**  https://wazobiaai.netlify.app/ 
+
+
 **BAckend Link:** https://wazobia-ai-07fe.onrender.com
 ---
 
